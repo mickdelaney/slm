@@ -1,0 +1,24 @@
+Michael Chen
+Senior Software Engineer
+michael.chen@email.com | (555) 234-5678
+
+PROFESSIONAL EXPERIENCE
+
+Senior Software Engineer | Google Inc | Mar 2021 - Present
+• Design and develop scalable web applications using Python and React
+• Lead architecture decisions for microservices handling 1M+ daily users  
+• Mentor junior developers and conduct code reviews
+
+Software Engineer | Facebook | Jun 2019 - Feb 2021
+• Built machine learning pipelines for content recommendation systems
+• Developed REST APIs using Node.js and GraphQL
+• Optimized database queries resulting in 40% performance improvement
+
+Junior Developer | Tech Startup | Jan 2018 - May 2019
+• Developed mobile applications using React Native
+• Implemented automated testing and CI/CD pipelines
+• Fixed bugs and added features to existing web applications
+
+EDUCATION
+MS Computer Science | Stanford University | 2016-2017
+BS Computer Engineering | UC Berkeley | 2012-2016
