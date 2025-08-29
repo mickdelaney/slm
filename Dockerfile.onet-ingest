@@ -1,0 +1,22 @@
+FROM pgvector/pgvector:pg17
+
+# Install necessary tools
+RUN apt-get update && apt-get install -y \
+    bash \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy scripts and data
+COPY onet.sh execute-db.sh /scripts/
+COPY data/ /data/
+
+# Set working directory and permissions
+WORKDIR /scripts
+RUN chmod +x onet.sh execute-db.sh
+
+# Set environment variables for database connection
+ENV POSTGRES_DB=slm
+ENV POSTGRES_USER=slm_user
+ENV POSTGRES_PASSWORD=secret12345
+
+# Command to run ingestion
+CMD ["./onet.sh"]

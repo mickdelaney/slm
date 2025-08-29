@@ -1,0 +1,29 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    volumes:
+      - ./deploy/local/postgres/postgres_data:/var/lib/postgresql/data
+      - ./deploy/local/postgres/pg_hba.conf:/etc/postgresql/pg_hba.conf
+      - ./deploy/local/postgres/db.sql:/docker-entrypoint-initdb.d/db.sql
+    environment:
+      - POSTGRES_DB=${POSTGRES_DB}
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+    ports:
+      - "9432:5432"
+    networks:
+      - slm
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready", "-d", "slm" ]
+      interval: 30s
+      timeout: 60s
+      retries: 5
+      start_period: 80s
+
+volumes:
+  postgres_data:
+  grafana-data:
+  loki-data:
+
+networks:
+  slm:
